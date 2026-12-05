@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>中文 AI 对话整理</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+<header>
+  <h1>中文 AI 对话整理</h1>
+  <p class="sub">DeepSeek / Kimi · 数据只保存在本地</p>
+</header>
+
+<section id="statusBox" class="card">
+  <h2>适配器状态</h2>
+  <div id="statusList">正在读取…</div>
+  <div class="row actions status-actions">
+    <button id="copyDiagnoseBtn" type="button">复制诊断信息</button>
+  </div>
+</section>
+
+<section class="card" id="proCard">
+  <h2>Pro 付费意向验证</h2>
+  <p class="hint">Pro 尚未收费，当前功能不会被锁定。先收集真实付费意向，达到目标后再决定是否开发收费版。</p>
+  <ul class="pro-list">
+    <li>全文搜索与索引范围增强</li>
+    <li>批量导出与更多导出模板</li>
+    <li>更强的筛选与整理能力</li>
+  </ul>
+  <div class="row actions pro-actions">
+    <button id="proAnnualBtn" type="button">¥39/年，我愿意付费</button>
+    <button id="proLifetimeBtn" type="button">¥99 早鸟买断</button>
+  </div>
+  <p id="proIntentStatus" class="hint">尚未记录付费意向。</p>
+  <div class="row actions">
+    <button id="copyProIntentBtn" type="button" disabled>复制付费意向</button>
+    <button id="clearProIntentBtn" type="button" disabled>撤销意向</button>
+  </div>
+  <p class="hint">意向只保存在本地；只有你主动复制并发送，开发者才会看到。报告不含对话标题或正文。</p>
+</section>
+
+<section class="card">
+  <h2>搜索</h2>
+  <label>标题搜索
+    <input id="titleSearch" type="search" placeholder="输入标题关键词">
+  </label>
+  <label>全文搜索（仅已打开并索引的对话）
+    <span class="row">
+      <input id="fullSearch" type="search" placeholder="输入正文关键词">
+      <button id="fullSearchBtn" type="button">搜索</button>
+    </span>
+  </label>
+  <div id="fullResults"></div>
+</section>
+
+<section class="card">
+  <h2>文件夹</h2>
+  <div id="folderChips" class="chips"></div>
+  <span class="row">
+    <input id="newFolderName" type="text" placeholder="新文件夹名称" maxlength="40">
+    <button id="createFolderBtn" type="button">新建</button>
+  </span>
+</section>
+
+<section class="card">
+  <h2>对话</h2>
+  <div class="row actions">
+    <button id="exportCurrentBtn" type="button">导出当前对话</button>
+    <button id="exportBatchBtn" type="button">批量导出选中</button>
+    <button id="refreshBtn" type="button">刷新</button>
+  </div>
+  <p class="hint">批量导出只包含已索引（打开过）的对话；未打开的对话请先在站点中打开一次。</p>
+  <div id="convList">正在读取…</div>
+</section>
+
+<p id="toast" role="status"></p>
+
+<script src="src/markdown.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

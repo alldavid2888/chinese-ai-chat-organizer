@@ -1,0 +1,51 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "中文 AI 对话整理"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "src/markdown.js",
+        "src/adapters.js",
+        "src/content.js"
+      ],
+      "matches": [
+        "https://chat.deepseek.com/*",
+        "https://kimi.com/*",
+        "https://www.kimi.com/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "default_locale": "zh_CN",
+  "description": "为 DeepSeek 与 Kimi 网页版添加本地文件夹、置顶、标题搜索、全文索引与 Markdown 导出。所有数据只保存在本地浏览器。",
+  "host_permissions": [
+    "https://chat.deepseek.com/*",
+    "https://kimi.com/*",
+    "https://www.kimi.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "中文 AI 对话整理",
+  "permissions": [
+    "storage",
+    "downloads",
+    "sidePanel"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "version": "0.1.2"
+}
